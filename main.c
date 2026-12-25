@@ -19,6 +19,9 @@ void inputProductInfo(Product *product);
 // Create header for menu display function
 void displayMenu();
 
+// Create header for product search function
+void searchProductByID(Product products[], int numProducts);
+
 int main() {
     // Declare product array that can hold up to 3 products
     Product products[MAX_PRODUCTS];
@@ -75,20 +78,28 @@ int main() {
                 }
                 break;  
             case 3:
+                if (numProducts == 0) {
+                    printf("No products in inventory.\n");
+                }
+                else {
+                    searchProductByID(products, numProducts);
+                }
+                break;
+            case 4:
                 printf("Have a nice day.\n");
                 break;
             default:
-                printf("Please enter between 1-3.\n");
+                printf("Please enter between 1-4.\n");
         }
 
-    } while(choice != 3);
+    } while(choice != 4);
     return 0;
     
 }
 
 // Complete the display function for displaying product information
 void displayProductInfo(Product product) {
-    printf("==== PRODUCT INFORMATION ====\n");
+    printf("\n==== PRODUCT INFORMATION ====\n");
     printf("\nProduct ID: %d\n", product.id);
     printf("Product Name: %s\n", product.name);
     printf("Price: $%.2f\n", product.price);
@@ -104,7 +115,7 @@ void inputProductInfo(Product *product) {
     getchar();
 
     printf("Enter Name: \n");
-    fgets(product->name, 50, stdin);
+    fgets(product->name, sizeof(product->name), stdin);
     product->name[strcspn(product->name, "\n")] = '\0';
 
     printf("\nEnter Price: \n");
@@ -117,7 +128,29 @@ void inputProductInfo(Product *product) {
 
 // Complete the menu display function
 void displayMenu() {
-    printf("1. Input Product(s)\n");
+    printf("\n1. Input Product(s)\n");
     printf("2. Display Product(s)\n");
-    printf("3. Exit\n");
+    printf("3. Search Product\n");
+    printf("4. Exit\n");
 }
+
+// Complete the product search function 
+void searchProductByID(Product products[], int numProducts) {
+    int id;
+    int found = 0;
+    printf("Enter an ID: \n");
+    scanf("%d", &id);
+    for (int i = 0; i < numProducts; i++) {
+        if (products[i].id == id) {
+            displayProductInfo(products[i]);
+            found = 1;
+            break;
+            
+        }
+    }
+    if (found == 0) {
+        printf("ID not found.\n");
+    }
+    
+}
+
